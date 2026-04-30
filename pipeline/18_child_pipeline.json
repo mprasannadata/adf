@@ -1,0 +1,40 @@
+{
+	"name": "18_child_pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "getmsg",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "msg",
+					"value": {
+						"value": "@concat('customer id is ',pipeline().parameters.cust_id, 'customer name is ',pipeline().parameters.cust_name)",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"cust_id": {
+				"type": "string"
+			},
+			"cust_name": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"msg": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-04-22T14:44:05Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

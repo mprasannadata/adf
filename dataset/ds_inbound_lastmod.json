@@ -1,0 +1,38 @@
+{
+	"name": "ds_inbound_lastmod",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_Gen2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"srclast": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().srclast",
+					"type": "Expression"
+				},
+				"folderPath": "inbound",
+				"fileSystem": "devcontainer"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "this is accounts csv file",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

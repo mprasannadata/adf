@@ -1,0 +1,28 @@
+{
+	"name": "ds_outbound_filter",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_Gen2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"target": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().target",
+					"type": "Expression"
+				},
+				"folderPath": "otbound",
+				"fileSystem": "devcontainer"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

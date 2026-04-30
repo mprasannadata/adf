@@ -1,0 +1,44 @@
+{
+	"name": "pipline_parametes",
+	"properties": {
+		"activities": [
+			{
+				"name": "getmsg",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "msg",
+					"value": {
+						"value": "@concat('employee id is ',pipeline().parameters.emp_id,' and employee name is ',pipeline().parameters.emp_name, ' employee location is ',pipeline().parameters.emp_loation,' and country is ',pipeline().globalParameters.country)",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"emp_id": {
+				"type": "string"
+			},
+			"emp_name": {
+				"type": "string"
+			},
+			"emp_loation": {
+				"type": "string",
+				"defaultValue": "chennai"
+			}
+		},
+		"variables": {
+			"msg": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-04-22T14:44:05Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

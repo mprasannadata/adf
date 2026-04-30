@@ -1,0 +1,145 @@
+{
+	"name": "1_set_variable",
+	"properties": {
+		"activities": [
+			{
+				"name": "person_id",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_id",
+					"value": 101
+				}
+			},
+			{
+				"name": "person_name",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "person_id",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_name",
+					"value": "srikar"
+				}
+			},
+			{
+				"name": "person_age",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "person_name",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_age",
+					"value": 23
+				}
+			},
+			{
+				"name": "person_gender",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_gender",
+					"value": "male"
+				}
+			},
+			{
+				"name": "person_location",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "person_gender",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_location",
+					"value": "hyderabad"
+				}
+			},
+			{
+				"name": "msg",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "person_location",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "msg",
+					"value": {
+						"value": "@concat('person id is ',variables('person_id'),', name is ',variables('person_name') ,', age is ',variables('person_age'),', gender is ',variables('person_gender'),', and location is ',variables('person_location'))",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"variables": {
+			"person_id": {
+				"type": "Integer"
+			},
+			"person_name": {
+				"type": "String"
+			},
+			"person_age": {
+				"type": "Integer"
+			},
+			"person_gender": {
+				"type": "String"
+			},
+			"person_location": {
+				"type": "String"
+			},
+			"msg": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-04-22T14:44:05Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

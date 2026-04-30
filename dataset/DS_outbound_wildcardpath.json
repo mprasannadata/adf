@@ -1,0 +1,19 @@
+{
+	"name": "DS_outbound_wildcardpath",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_Gen2",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "outbound_for_wildcardpath",
+				"fileSystem": "devcontainer"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

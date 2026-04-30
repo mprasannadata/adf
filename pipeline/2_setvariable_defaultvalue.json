@@ -1,0 +1,84 @@
+{
+	"name": "2_setvariable_defaultvalue",
+	"properties": {
+		"activities": [
+			{
+				"name": "get_person_name",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_name",
+					"value": "mahi"
+				}
+			},
+			{
+				"name": "person_age",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "get_person_name",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "person_age",
+					"value": 30
+				}
+			},
+			{
+				"name": "get_msg",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "person_age",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "msg",
+					"value": {
+						"value": "@concat('person name is ',variables('person_name'), ' person location is ',variables('person_loc'), ' and age is ',variables('person_age'))",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"variables": {
+			"person_name": {
+				"type": "String"
+			},
+			"person_age": {
+				"type": "Integer"
+			},
+			"msg": {
+				"type": "String"
+			},
+			"person_loc": {
+				"type": "String",
+				"defaultValue": "chennai"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-04-22T14:44:05Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,47 @@
+{
+	"name": "ds_sql_copy_parameters",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_parameters",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"server_name": {
+					"value": "@dataset().dsp_server_name",
+					"type": "Expression"
+				},
+				"db_name": {
+					"value": "@dataset().dsp_db_name",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"dsp_server_name": {
+				"type": "string"
+			},
+			"dsp_db_name": {
+				"type": "string"
+			},
+			"dsp_schema_name": {
+				"type": "string"
+			},
+			"dsp_table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().dsp_schema_name",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().dsp_table_name",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

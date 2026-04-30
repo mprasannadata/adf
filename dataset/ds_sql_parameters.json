@@ -1,0 +1,17 @@
+{
+	"name": "ds_sql_parameters",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_lookup",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "prasannab73",
+			"table": "control_tbl"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

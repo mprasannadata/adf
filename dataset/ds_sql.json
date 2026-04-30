@@ -1,0 +1,27 @@
+{
+	"name": "ds_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "emp_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "emp_name",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "prasannabatch73",
+			"table": "employee_tbl"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

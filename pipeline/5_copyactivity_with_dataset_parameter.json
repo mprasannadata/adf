@@ -1,0 +1,57 @@
+{
+	"name": "5_copyactivity_with_dataset_parameter",
+	"properties": {
+		"activities": [
+			{
+				"name": "copyactivity_with_parameters",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_src_parameter",
+						"type": "DatasetReference",
+						"parameters": {
+							"filename": "customers.txt"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_sink",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-04-22T14:44:07Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
