@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "prasannaadfb73"
+		},
+		"ls_Gen2_accountKey": {
+			"value": ""
+		},
+		"ls_GitHub_credential": {
+			"value": ""
+		},
+		"ls_sql_lookup_password": {
+			"value": ""
+		},
+		"ls_sql_parameters_password": {
+			"value": ""
+		},
+		"AzureKey_sql_properties_typeProperties_baseUrl": {
+			"value": "https://kvPrasanna.vault.azure.net/"
+		},
+		"ls_Gen2_properties_typeProperties_url": {
+			"value": "https://prasannastrgactb73.dfs.core.windows.net/"
+		},
+		"ls_GitHub_properties_typeProperties_username": {
+			"value": "mprasannadata"
+		},
+		"ls_sql_properties_typeProperties_server": {
+			"value": "pvrssqlserver.database.windows.net"
+		},
+		"ls_sql_properties_typeProperties_database": {
+			"value": "pvrsqldb"
+		},
+		"ls_sql_properties_typeProperties_userName": {
+			"value": "srinivas"
+		},
+		"ls_sql_lookup_properties_typeProperties_server": {
+			"value": "pvrsqlserver2026.database.windows.net"
+		},
+		"ls_sql_lookup_properties_typeProperties_database": {
+			"value": "pvrsqldb2026"
+		},
+		"ls_sql_lookup_properties_typeProperties_userName": {
+			"value": "srinivas"
+		},
+		"ls_sql_parameters_properties_typeProperties_server": {
+			"value": "@{linkedService().server_name}"
+		},
+		"ls_sql_parameters_properties_typeProperties_database": {
+			"value": "@{linkedService().db_name}"
+		},
+		"ls_sql_parameters_properties_typeProperties_userName": {
+			"value": "srinivas"
+		}
+	}
+}
